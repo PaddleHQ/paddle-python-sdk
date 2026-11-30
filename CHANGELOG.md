@@ -14,10 +14,7 @@ Check our main [developer changelog](https://developer.paddle.com/?utm_source=dx
   - `CreatePaymentAttemptsReport` operation with `PaymentAttemptsReportType`
   - `PaymentAttemptCreatedAtFilter` (`gte` and `lt`), `CustomerCountryCodeFilter`, `IsNpaIncludedFilter`, `IsCustomerPresentFilter` and `IsSuccessfulFilter` filters
   - `payment_attempts` in `ReportType` and the new filter names in `ReportFilterName`, for both API and notification entities
-
-### Fixed
-
-- `ReportFilter.value` is now typed to accept boolean values, as returned by boolean report filters
+  - `ReportFilter.value` is typed to accept boolean values, as returned by the new boolean filters
 
 ## 1.19.1 - 2026-11-27
 
