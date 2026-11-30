@@ -1,0 +1,42 @@
+{
+    "data": [
+        {
+            "id": "rep_01hhq4c3b03g3x2kpkj8aecjv6",
+            "type": "payment_attempts",
+            "rows": 10,
+            "status": "ready",
+            "filters": [
+                {
+                    "name": "payment_attempt_created_at",
+                    "value": "2023-12-30T00:00:00.000000Z",
+                    "operator": "gte"
+                },
+                {
+                    "name": "customer_country_code",
+                    "value": [
+                        "US",
+                        "GB"
+                    ],
+                    "operator": null
+                },
+                {
+                    "name": "is_successful",
+                    "value": true,
+                    "operator": null
+                }
+            ],
+            "expires_at": "2024-02-05T16:18:53.92Z",
+            "created_at": "2024-01-05T16:18:53.92Z",
+            "updated_at": "2024-01-05T16:18:53.92Z"
+        }
+    ],
+    "meta": {
+        "request_id": "31858add-0308-4c26-90fb-266e16be0c8c",
+        "pagination": {
+            "per_page": 50,
+            "next": "https://api.paddle.com/reports?after=rep_01hhq4c3b03g3x2kpkj8aecjv6",
+            "has_more": false,
+            "estimated_total": 1
+        }
+    }
+}

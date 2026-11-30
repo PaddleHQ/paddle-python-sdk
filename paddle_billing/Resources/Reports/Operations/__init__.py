@@ -8,6 +8,9 @@ from paddle_billing.Resources.Reports.Operations.CreateCheckoutsReport import (
 from paddle_billing.Resources.Reports.Operations.CreateDiscountsReport import (
     CreateDiscountsReport as CreateDiscountsReport,
 )
+from paddle_billing.Resources.Reports.Operations.CreatePaymentAttemptsReport import (
+    CreatePaymentAttemptsReport as CreatePaymentAttemptsReport,
+)
 from paddle_billing.Resources.Reports.Operations.CreatePayoutReconciliationReport import (
     CreatePayoutReconciliationReport as CreatePayoutReconciliationReport,
 )
