@@ -28,6 +28,18 @@ from paddle_billing.Resources.Reports.Operations.Filters.DiscountStatusFilter im
 from paddle_billing.Resources.Reports.Operations.Filters.DiscountTypeFilter import (
     DiscountTypeFilter as DiscountTypeFilter,
 )
+from paddle_billing.Resources.Reports.Operations.Filters.IsCustomerPresentFilter import (
+    IsCustomerPresentFilter as IsCustomerPresentFilter,
+)
+from paddle_billing.Resources.Reports.Operations.Filters.IsNpaIncludedFilter import (
+    IsNpaIncludedFilter as IsNpaIncludedFilter,
+)
+from paddle_billing.Resources.Reports.Operations.Filters.IsSuccessfulFilter import (
+    IsSuccessfulFilter as IsSuccessfulFilter,
+)
+from paddle_billing.Resources.Reports.Operations.Filters.PaymentAttemptCreatedAtFilter import (
+    PaymentAttemptCreatedAtFilter as PaymentAttemptCreatedAtFilter,
+)
 from paddle_billing.Resources.Reports.Operations.Filters.PriceStatusFilter import PriceStatusFilter as PriceStatusFilter
 from paddle_billing.Resources.Reports.Operations.Filters.PriceTypeFilter import PriceTypeFilter as PriceTypeFilter
 from paddle_billing.Resources.Reports.Operations.Filters.PriceUpdatedAtFilter import (

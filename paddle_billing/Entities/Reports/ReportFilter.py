@@ -10,7 +10,7 @@ from paddle_billing.Entities.Reports.ReportFilterOperator import ReportFilterOpe
 class ReportFilter:
     name: ReportFilterName
     operator: ReportFilterOperator | None
-    value: list[Any] | str
+    value: list[Any] | str | bool
 
     @staticmethod
     def from_dict(data: dict[str, Any]) -> ReportFilter:

@@ -16,3 +16,4 @@ class ReportType(PaddleStrEnum, metaclass=PaddleStrEnumMeta):
     PayoutReconciliation: "ReportType" = member("payout_reconciliation")
     Checkouts: "ReportType" = member("checkouts")
     Subscriptions: "ReportType" = member("subscriptions")
+    PaymentAttempts: "ReportType" = member("payment_attempts")

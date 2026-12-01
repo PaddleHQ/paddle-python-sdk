@@ -1,0 +1,38 @@
+{
+    "type": "payment_attempts",
+    "filters": [
+        {
+            "name": "payment_attempt_created_at",
+            "operator": "gte",
+            "value": "2023-12-30T00:00:00.000000Z"
+        },
+        {
+            "name": "payment_attempt_created_at",
+            "operator": "lt",
+            "value": "2024-12-30T12:30:01.123456Z"
+        },
+        {
+            "name": "customer_country_code",
+            "operator": null,
+            "value": [
+                "US",
+                "GB"
+            ]
+        },
+        {
+            "name": "is_npa_included",
+            "operator": null,
+            "value": true
+        },
+        {
+            "name": "is_customer_present",
+            "operator": null,
+            "value": false
+        },
+        {
+            "name": "is_successful",
+            "operator": null,
+            "value": true
+        }
+    ]
+}

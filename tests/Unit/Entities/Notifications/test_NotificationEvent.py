@@ -9,6 +9,8 @@ from paddle_billing.Entities.Notifications import NotificationEvent
 from paddle_billing.Notifications.Entities.ApiKey import ApiKey
 from paddle_billing.Notifications.Entities.ApiKeyRotation import ApiKeyRotation
 from paddle_billing.Notifications.Entities.ApiKeys import ApiKeyRotationStatus
+from paddle_billing.Notifications.Entities.Report import Report
+from paddle_billing.Notifications.Entities.Reports import ReportFilterName, ReportType
 from paddle_billing.Notifications.Entities.Shared import ErrorCode, PaymentMethodType, TransactionPaypal
 from paddle_billing.Notifications.Entities.Subscription import Subscription
 from paddle_billing.Notifications.Entities.SubscriptionCreated import SubscriptionCreated
@@ -166,6 +168,25 @@ class TestNotificationEvent:
         assert isinstance(notification_event.data.to_dict(), dict)
         assert notification_event.data.to_dict()["id"] is not None
         assert dumps(notification_event.data, cls=PayloadEncoder, sort_keys=True) == dumps(json_data, sort_keys=True)
+
+    def test_report_created_notification_event_with_boolean_filter_value(self):
+        notification_event = NotificationEvent.from_dict(
+            {
+                "data": loads(
+                    ReadsFixtures.read_raw_json_fixture("notification/entity/report.created.payment_attempts")
+                ),
+                "notification_id": "ntf_01h8bkrfe7w1vwf8xmytwn51e7",
+                "event_type": "report.created",
+                "event_id": "evt_01h8bzakzx3hm2fmen703n5q45",
+                "occurred_at": "2023-08-21T11:57:47.390028Z",
+            }
+        )
+
+        assert isinstance(notification_event.data, Report)
+        assert notification_event.data.type == ReportType.PaymentAttempts
+        assert notification_event.data.filters[2].name == ReportFilterName.IsSuccessful
+        assert notification_event.data.filters[2].value is True
+        assert notification_event.data.to_dict()["filters"][2]["value"] is True
 
     def test_subscription_created_notification_event_transaction_id(self):
         notification_event = NotificationEvent.from_dict(

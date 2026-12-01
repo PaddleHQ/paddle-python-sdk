@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 Check our main [developer changelog](https://developer.paddle.com/?utm_source=dx&utm_medium=paddle-python-sdk) for information about changes to the Paddle Billing platform, the Paddle API, and other developer tools.
 
+## 1.20.0 - 2026-12-01
+
+### Added
+
+- Added support for the `payment_attempts` report type
+  - `CreatePaymentAttemptsReport` operation with `PaymentAttemptsReportType`
+  - `PaymentAttemptCreatedAtFilter` (`gte` and `lt`), `CustomerCountryCodeFilter`, `IsNpaIncludedFilter`, `IsCustomerPresentFilter` and `IsSuccessfulFilter` filters
+  - `payment_attempts` in `ReportType` and the new filter names in `ReportFilterName`, for both API and notification entities
+  - `ReportFilter.value` is typed to accept boolean values, as returned by the new boolean filters
+
 ## 1.19.1 - 2026-11-27
 
 ### Fixed

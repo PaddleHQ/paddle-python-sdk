@@ -3,6 +3,9 @@ from paddle_billing.Entities.Reports.BalanceMovementType import BalanceMovementT
 from paddle_billing.Entities.Reports.BalanceReportType import BalanceReportType as BalanceReportType
 from paddle_billing.Entities.Reports.CheckoutsReportType import CheckoutsReportType as CheckoutsReportType
 from paddle_billing.Entities.Reports.DiscountsReportType import DiscountsReportType as DiscountsReportType
+from paddle_billing.Entities.Reports.PaymentAttemptsReportType import (
+    PaymentAttemptsReportType as PaymentAttemptsReportType,
+)
 from paddle_billing.Entities.Reports.PayoutReconciliationReportType import (
     PayoutReconciliationReportType as PayoutReconciliationReportType,
 )

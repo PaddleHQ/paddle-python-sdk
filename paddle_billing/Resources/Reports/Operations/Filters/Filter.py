@@ -9,7 +9,7 @@ from paddle_billing.Entities.Reports import ReportFilterName as ReportFilterName
 
 @dataclass
 class Filter(ABC):
-    def to_json(self) -> dict[str, str | list[str] | ReportFilterName | ReportFilterOperator | None]:
+    def to_json(self) -> dict[str, str | list[str] | bool | ReportFilterName | ReportFilterOperator | None]:
         return {
             "name": self.get_name(),
             "operator": self.get_operator(),
@@ -22,7 +22,7 @@ class Filter(ABC):
         pass
 
     @abstractmethod
-    def get_value(self) -> str | list[str]:
+    def get_value(self) -> str | list[str] | bool:
         pass
 
     def get_operator(self) -> ReportFilterOperator | None:
