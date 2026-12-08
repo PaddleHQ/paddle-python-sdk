@@ -11,6 +11,7 @@ Check our main [developer changelog](https://developer.paddle.com/?utm_source=dx
 ### Fixed
 
 - The response debug log now redacts the notification setting `endpoint_secret_key`
+- The response debug log now also redacts the API key `key` returned when a key is created, client token `token`, `customer_auth_token`, and the `token` in customer portal session URLs
 
 ## 1.20.0 - 2026-12-01
 

@@ -1,5 +1,5 @@
 from json import dumps as json_dumps
-from re import compile as re_compile
+from re import compile as re_compile, escape as re_escape
 from logging import Logger, getLogger
 from requests import Response, RequestException, Session
 from requests.adapters import HTTPAdapter
@@ -64,6 +64,29 @@ from paddle_billing.Resources.Subscriptions.SubscriptionsClient import Subscript
 from paddle_billing.Resources.Metrics.MetricsClient import MetricsClient as MetricsClient
 from paddle_billing.Resources.Transactions.TransactionsClient import TransactionsClient as TransactionsClient
 from paddle_billing.Resources.Verifications.VerificationsClient import VerificationsClient as VerificationsClient
+
+# Secrets redacted from the response body in the debug log. To redact another one, add a line here.
+# Each value is a prefix the string value must start with: a bare "key" is also an ordinary field elsewhere in the API.
+_SECRET_RESPONSE_FIELDS = {
+    "new_key": "",  # API key rotation
+    "key": "pdl_",  # API key creation
+    "endpoint_secret_key": "",  # notification setting
+    "token": "",  # client token
+    "customer_auth_token": "",
+}
+
+# Customer portal session URLs carry a temporary token.
+_SECRET_QUERY_PARAMETERS = ["token"]
+
+# A JSON string's contents, so an escaped quote doesn't end a value early.
+_JSON_STRING_CHARACTERS = r'(?:[^"\\]|\\.)*'
+_SECRET_BODY_PATTERNS = [
+    (
+        re_compile(r'("' + re_escape(name) + r'"\s*:\s*)"' + re_escape(prefix) + _JSON_STRING_CHARACTERS + '"'),
+        r'\1"[REDACTED]"',
+    )
+    for name, prefix in _SECRET_RESPONSE_FIELDS.items()
+] + [(re_compile(r"([?&]" + re_escape(name) + r"=)[^&\"\\\s]+"), r"\1[REDACTED]") for name in _SECRET_QUERY_PARAMETERS]
 
 
 class Client:
@@ -149,17 +172,15 @@ class Client:
 
         return null_logger
 
-    # A rotation's new_key is the full secret, and the API returns it only once.
-    # A notification setting's endpoint_secret_key is the secret used to verify webhook signatures.
-    _SECRET_RESPONSE_FIELDS = re_compile(r'("(?:new_key|endpoint_secret_key)"\s*:\s*)"[^"]*"')
-
     def logging_hook(self, response: Response, *args: Any, **kwargs: Any) -> None:
         """
         Requests logs were redirected here and to our custom logger, with secrets redacted from response bodies
         """
 
         self.log.info(f"Request: {response.request.method} {response.request.url}")
-        body = self._SECRET_RESPONSE_FIELDS.sub(r'\1"[REDACTED]"', response.text)
+        body = response.text
+        for pattern, replacement in _SECRET_BODY_PATTERNS:
+            body = pattern.sub(replacement, body)
         self.log.debug(f"Response: {response.status_code} {body}")
 
     @staticmethod
