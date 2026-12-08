@@ -77,6 +77,8 @@ _SECRET_RESPONSE_FIELDS = {
 
 # Customer portal session URLs carry a temporary token.
 _SECRET_QUERY_PARAMETERS = ["token"]
+# A query string separator, including `&` escaped as `\u0026` in JSON.
+_QUERY_SEPARATOR = r"(?:[?&]|\\u0026)"
 
 # A JSON string's contents, so an escaped quote doesn't end a value early.
 _JSON_STRING_CHARACTERS = r'(?:[^"\\]|\\.)*'
@@ -86,7 +88,10 @@ _SECRET_BODY_PATTERNS = [
         r'\1"[REDACTED]"',
     )
     for name, prefix in _SECRET_RESPONSE_FIELDS.items()
-] + [(re_compile(r"([?&]" + re_escape(name) + r"=)[^&\"\\\s]+"), r"\1[REDACTED]") for name in _SECRET_QUERY_PARAMETERS]
+] + [
+    (re_compile(r"(" + _QUERY_SEPARATOR + re_escape(name) + r"=)[^&\"\\\s]+"), r"\1[REDACTED]")
+    for name in _SECRET_QUERY_PARAMETERS
+]
 
 
 class Client:

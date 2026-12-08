@@ -151,6 +151,27 @@ class TestClientLogRedaction:
         assert f"token={response.urls.general.overview.split('token=')[1]}" not in log_text
         assert "token=pga_" in response.urls.general.overview
 
+    def test_customer_portal_session_url_tokens_are_redacted_when_ampersands_are_json_escaped(
+        self, test_client, mock_requests, debug_log
+    ):
+        body = read_fixture("CustomerPortalSessions", "response/full_entity_multiple").replace("&", "\\u0026")
+        assert "\\u0026token=pga_" in body
+        mock_requests.post(
+            f"{test_client.base_url}/customers/ctm_01gysfvfy7vqhpzkq8rjmrq7an/portal-sessions",
+            status_code=201,
+            text=body,
+        )
+
+        response = test_client.client.customer_portal_sessions.create(
+            "ctm_01gysfvfy7vqhpzkq8rjmrq7an",
+            CreateCustomerPortalSession(["sub_01h04vsc0qhwtsbsxh3422wjs4", "sub_02h04vsc0qhwtsbsxh3422wjs4"]),
+        )
+
+        log_text = debug_log()
+        assert "pga_" not in log_text
+        assert "overview\\u0026token=[REDACTED]" in log_text
+        assert "&token=pga_" in response.urls.general.overview
+
     def test_escaped_quote_in_secret_value_does_not_leak_the_rest(self, test_client, mock_requests, debug_log):
         mock_requests.get(
             f"{test_client.base_url}/client-tokens/ctkn_1",
