@@ -10,8 +10,7 @@ Check our main [developer changelog](https://developer.paddle.com/?utm_source=dx
 
 ### Fixed
 
-- The response debug log now redacts the notification setting `endpoint_secret_key`
-- The response debug log now also redacts the API key `key`, client token `token`, `customer_auth_token` and the token in customer portal session URLs
+- The response debug log now redacts secrets: the notification setting `endpoint_secret_key`, the API key `key`, client token `token`, `customer_auth_token` and the token in customer portal session URLs
 - Entities no longer show these secrets, or tokenised customer portal and subscription management URLs, in `repr()` or `str()`. The attributes still return them
 
 ## 1.20.0 - 2026-12-01
