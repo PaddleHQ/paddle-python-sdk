@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any
 
@@ -13,7 +13,7 @@ from paddle_billing.Undefined import Undefined as Undefined
 class ClientToken(SimulationEntity):
     id: str | Undefined = Undefined()
     status: ClientTokenStatus | Undefined = Undefined()
-    token: str | Undefined = Undefined()
+    token: str | Undefined = field(default=Undefined(), repr=False)
     name: str | Undefined = Undefined()
     description: str | None | Undefined = Undefined()
     created_at: datetime | Undefined = Undefined()

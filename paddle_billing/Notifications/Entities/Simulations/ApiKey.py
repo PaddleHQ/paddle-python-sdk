@@ -1,5 +1,5 @@
 from __future__ import annotations
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any
 
@@ -16,7 +16,7 @@ class ApiKey(SimulationEntity):
     id: str | Undefined = Undefined()
     name: str | Undefined = Undefined()
     description: str | None | Undefined = Undefined()
-    key: str | Undefined = Undefined()
+    key: str | Undefined = field(default=Undefined(), repr=False)
     status: ApiKeyStatus | Undefined = Undefined()
     permissions: list[ApiKeyPermission] | Undefined = Undefined()
     expires_at: datetime | None | Undefined = Undefined()

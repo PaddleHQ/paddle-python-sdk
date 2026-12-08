@@ -1,5 +1,5 @@
 from __future__ import annotations
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 from paddle_billing.Entities.Entity import Entity as Entity
@@ -20,7 +20,7 @@ class NotificationSetting(Entity):
     api_version: int
     include_sensitive_fields: bool
     subscribed_events: list[EventType]
-    endpoint_secret_key: str
+    endpoint_secret_key: str = field(repr=False)
     traffic_source: NotificationSettingTrafficSource
 
     @staticmethod

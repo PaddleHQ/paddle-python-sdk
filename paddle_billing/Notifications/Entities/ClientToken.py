@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any
 
@@ -12,7 +12,7 @@ from paddle_billing.Notifications.Entities.ClientTokens import ClientTokenStatus
 class ClientToken(Entity):
     id: str
     status: ClientTokenStatus
-    token: str
+    token: str = field(repr=False)
     name: str
     description: str | None
     created_at: datetime
