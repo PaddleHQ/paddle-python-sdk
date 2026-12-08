@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any
 
@@ -13,7 +13,7 @@ class ApiKey(Entity):
     id: str
     name: str
     description: str | None
-    key: str
+    key: str = field(repr=False)
     status: ApiKeyStatus
     permissions: list[ApiKeyPermission] | None
     exposed_at: datetime | None

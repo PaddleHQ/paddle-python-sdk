@@ -1,5 +1,5 @@
 from __future__ import annotations
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any
 
@@ -8,7 +8,7 @@ from paddle_billing.Entities.Entity import Entity as Entity
 
 @dataclass
 class CustomerAuthToken(Entity):
-    customer_auth_token: str
+    customer_auth_token: str = field(repr=False)
     expires_at: datetime
 
     @staticmethod

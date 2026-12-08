@@ -1,14 +1,14 @@
 from __future__ import annotations
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 
 @dataclass
 class CustomerPortalSessionSubscriptionUrl:
     id: str
-    cancel_subscription: str
-    update_subscription_payment_method: str
-    view_subscription: str | None = None
+    cancel_subscription: str = field(repr=False)
+    update_subscription_payment_method: str = field(repr=False)
+    view_subscription: str | None = field(default=None, repr=False)
 
     @staticmethod
     def from_dict(data: dict[str, Any]) -> CustomerPortalSessionSubscriptionUrl:
