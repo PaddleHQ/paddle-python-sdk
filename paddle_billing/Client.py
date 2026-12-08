@@ -150,7 +150,8 @@ class Client:
         return null_logger
 
     # A rotation's new_key is the full secret, and the API returns it only once.
-    _SECRET_RESPONSE_FIELDS = re_compile(r'("new_key"\s*:\s*)"[^"]*"')
+    # A notification setting's endpoint_secret_key is the secret used to verify webhook signatures.
+    _SECRET_RESPONSE_FIELDS = re_compile(r'("(?:new_key|endpoint_secret_key)"\s*:\s*)"[^"]*"')
 
     def logging_hook(self, response: Response, *args: Any, **kwargs: Any) -> None:
         """

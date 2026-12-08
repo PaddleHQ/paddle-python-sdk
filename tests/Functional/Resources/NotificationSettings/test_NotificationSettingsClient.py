@@ -1,3 +1,4 @@
+import logging
 from json import loads
 from pytest import mark
 from urllib.parse import unquote
@@ -495,6 +496,28 @@ class TestNotificationSettingsClient:
 
         assert response.type == NotificationSettingType.Url
         assert response.traffic_source == NotificationSettingTrafficSource.Platform
+
+    def test_get_notification_setting_keeps_endpoint_secret_key_out_of_logs(
+        self, test_client, mock_requests, test_logger, test_log_handler
+    ):
+        endpoint_secret_key = "pdl_ntfset_01gkpjp8bkm3tm53kdgkx6sms7_6h3qd3uFSi9YCD3OLYAShQI90XTI5vEI"
+        previous_level = test_logger.level
+        test_logger.setLevel(logging.DEBUG)
+        mock_requests.get(
+            f"{test_client.base_url}/notification-settings/ntfset_01gkpjp8bkm3tm53kdgkx6sms7",
+            status_code=200,
+            text=ReadsFixtures.read_raw_json_fixture("response/full_entity"),
+        )
+
+        try:
+            response = test_client.client.notification_settings.get("ntfset_01gkpjp8bkm3tm53kdgkx6sms7")
+        finally:
+            test_logger.setLevel(previous_level)
+
+        log_text = "\n".join(record.getMessage() for record in test_log_handler.get_logs())
+        assert '"endpoint_secret_key": "[REDACTED]"' in log_text
+        assert endpoint_secret_key not in log_text
+        assert response.endpoint_secret_key == endpoint_secret_key
 
     @mark.parametrize(
         "notification_setting_id, expected_response_status, expected_path",
