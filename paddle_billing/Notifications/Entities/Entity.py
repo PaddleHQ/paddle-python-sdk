@@ -5,6 +5,17 @@ from dataclasses import asdict, dataclass
 from importlib import import_module
 from paddle_billing.Notifications.Entities.EntityDict import EntityDict as EntityDict
 from paddle_billing.Notifications.Entities.UndefinedEntity import UndefinedEntity as UndefinedEntity
+from paddle_billing.PaddleStrEnum import PaddleStrEnum as _PaddleStrEnum
+
+
+def _enum_values(value: Any) -> Any:
+    if isinstance(value, _PaddleStrEnum):
+        return value.value
+    if isinstance(value, dict):
+        return {key: _enum_values(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_enum_values(item) for item in value]
+    return value
 
 
 @dataclass
@@ -53,4 +64,4 @@ class Entity(ABC, EntityDict):
         return event_entity.lower().title().replace("_", "")
 
     def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
+        return _enum_values(asdict(self))
