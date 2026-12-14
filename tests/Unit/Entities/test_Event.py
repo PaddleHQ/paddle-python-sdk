@@ -4,6 +4,7 @@ from importlib import import_module
 
 from paddle_billing.Entities.Event import Event
 
+from paddle_billing.Notifications.Entities.Price import Price
 from paddle_billing.Notifications.Entities.Subscription import Subscription
 from paddle_billing.Notifications.Entities.SubscriptionCreated import SubscriptionCreated
 from paddle_billing.Notifications.Entities.PaymentMethodDeleted import PaymentMethodDeleted
@@ -163,6 +164,30 @@ class TestEvent:
         assert event.occurred_at.isoformat() == "2023-08-21T11:57:47.390028+00:00"
         assert isinstance(event.data.to_dict(), dict)
         assert event.data.to_dict()["id"] is not None
+
+    def test_to_dict_returns_selected_enum_values(self):
+        data = ReadsFixtures.read_json_fixture("notification/entity/subscription.created")
+        subscription = SubscriptionCreated.from_dict(data)
+
+        result = subscription.to_dict()
+
+        assert isinstance(result["currency_code"], str)
+        assert result["currency_code"] == "USD"
+        assert isinstance(result["billing_cycle"]["interval"], str)
+        assert result["billing_cycle"]["interval"] == "month"
+        assert isinstance(result["items"][0]["status"], str)
+        assert result["created_at"] == subscription.created_at
+        assert subscription.currency_code.to_json() == "USD"
+
+    def test_to_dict_preserves_unknown_enum_values_in_lists(self):
+        data = ReadsFixtures.read_json_fixture("notification/entity/price.created")
+        data["unit_price_overrides"] = [{"country_codes": ["DE", "XX"], "unit_price": data["unit_price"]}]
+        price = Price.from_dict(data)
+
+        codes = price.to_dict()["unit_price_overrides"][0]["country_codes"]
+
+        assert all(isinstance(code, str) for code in codes)
+        assert codes == ["DE", "XX"]
 
     def test_subscription_created_event_transaction_id(self):
         event = Event.from_dict(
