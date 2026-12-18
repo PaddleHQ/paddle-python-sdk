@@ -1,5 +1,6 @@
 from os import getenv
 from time import time
+from typing import Any
 from paddle_billing.Logger import get_logger as get_logger
 
 from paddle_billing.Notifications.Secret import Secret as Secret
@@ -43,7 +44,7 @@ class Verifier:
         if getenv("TEST_MODE") is not None:
             verify_time_drift = not bool(int(getenv("TEST_MODE", "0")))  # Intentional bool(int())
 
-        signature_header = request.headers.get(PaddleSignature().HEADER, None)
+        signature_header = self.__get_signature_header(request.headers)
         if not signature_header:
             self.log.warning(f"Unable to extract the '{PaddleSignature().HEADER}' header from the request")
             return False
@@ -70,3 +71,13 @@ class Verifier:
             raise ValueError("raw_body is not instance of str.")
 
         return self.paddle_signature.verify(signature_header, raw_body, secrets)
+
+    @staticmethod
+    def __get_signature_header(headers: Any) -> str | None:
+        name = PaddleSignature().HEADER
+        value = headers.get(name, None)
+        if value or not hasattr(headers, "items"):
+            return value
+
+        # Header names are case-insensitive, but plain dicts (e.g. serverless events) are not
+        return next((v for k, v in headers.items() if k.lower() == name.lower()), None)

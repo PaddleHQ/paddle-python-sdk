@@ -135,3 +135,12 @@ class TestVerifier:
         secret = Secret("pdl_ntf_01hbpjmytsa32fhr36nqgc3kgb_WvRO0eL4Bj9rgYYIBZY6wZhG4EHy9jzh")
 
         assert Verifier(0).verify(request, secret)
+
+    @mark.parametrize("header", ["paddle-signature", "PADDLE-SIGNATURE"], ids=["Lowercase", "Uppercase"])
+    def test_verify_matches_header_name_case_insensitively(self, monkeypatch, header):
+        monkeypatch.delenv("TEST_MODE", raising=False)
+        secret = "pdl_ntfset_01hs0t3tw21j988db1pam5xg8m_GrOWLNef+vmtjJYq4mSnHNzvc8uWoJ1I"
+        request = self._signed_request(secret, "{}", int(time()))
+        request.headers = {header: request.headers[PaddleSignature().HEADER]}
+
+        assert Verifier().verify(request, Secret(secret)) is True
