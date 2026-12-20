@@ -20,23 +20,36 @@ class Collection(ABC, Generic[T], Iterator[T]):
     def __iter__(self) -> Iterator[T]:
         self._pointer = 0
 
-        return self
+        return self._iterate()
+
+    def _iterate(self) -> Iterator[T]:
+        # Each loop keeps its own position, so a nested loop or an `in` check does not move an outer loop
+        position = 0
+        while position < len(self.items) or self._load_next_page():
+            if position < len(self.items):
+                self._pointer = position + 1
+                yield self.items[position]
+                position += 1
+
+    def _load_next_page(self) -> bool:
+        if not (self.paginator and self.paginator.has_more):
+            return False
+
+        new_collection = self.paginator.next_page()
+        self.items.extend(new_collection.items)  # Append new items
+        self.paginator = new_collection.paginator
+
+        return True
 
     def __next__(self) -> T:
-        if self._pointer < len(self.items):
-            result = self.items[self._pointer]
-            self._pointer += 1
+        while self._pointer >= len(self.items):
+            if not self._load_next_page():
+                raise StopIteration
 
-            return result
+        result = self.items[self._pointer]
+        self._pointer += 1
 
-        if self.paginator and self.paginator.has_more:
-            new_collection = self.paginator.next_page()
-            self.items.extend(new_collection.items)  # Append new items
-            self.paginator = new_collection.paginator
-
-            return self.__next__()  # Continue iteration with new items
-
-        raise StopIteration
+        return result
 
     def current(self) -> T:
         return self.items[self._pointer]
