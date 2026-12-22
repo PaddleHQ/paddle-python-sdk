@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 Check our main [developer changelog](https://developer.paddle.com/?utm_source=dx&utm_medium=paddle-python-sdk) for information about changes to the Paddle Billing platform, the Paddle API, and other developer tools.
 
+## Unreleased
+
+### Fixed
+
+- A collection iterator now continues after `next()` instead of repeating items already consumed. A new loop over the same collection still starts from the beginning
+
 ## 1.20.1 - 2026-12-08
 
 ### Fixed
