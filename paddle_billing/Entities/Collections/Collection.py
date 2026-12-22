@@ -18,9 +18,25 @@ class Collection(ABC, Generic[T], Iterator[T]):
         pass
 
     def __iter__(self) -> Iterator[T]:
-        self._pointer = 0
+        # Own index per iterator: next() on that iterator continues, and another
+        # loop over this collection starts again. Later pages are stored on items.
+        index = 0
 
-        return self
+        while True:
+            if index < len(self.items):
+                item = self.items[index]
+                index += 1
+
+                yield item
+                continue
+
+            if self.paginator and self.paginator.has_more:
+                new_collection = self.paginator.next_page()
+                self.items.extend(new_collection.items)  # Append new items
+                self.paginator = new_collection.paginator
+                continue
+
+            return
 
     def __next__(self) -> T:
         if self._pointer < len(self.items):
