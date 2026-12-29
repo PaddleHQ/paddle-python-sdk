@@ -90,6 +90,9 @@ class PaddleStrEnum:
 
         return False
 
+    def __hash__(self) -> int:
+        return hash(self.value)
+
     @classmethod
     def members(cls) -> dict[str, Any]:
         if not cls._members:
